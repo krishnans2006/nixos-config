@@ -38,6 +38,18 @@ in
       ".config/kwinoutputconfig.json"  # Display layout, refresh rate, and scaling
     ];
 
+    # Permission for KDE Connect to remote control (keyboard/mouse)
+    # needs to be restored using a token saved here, so this needs to be persisted
+    # We use systemd-persist since KConfig uses atomic writes to state files
+    systemd.user.services =
+      import (root + "/utils/systemd-persist.nix") { inherit lib pkgs config; }
+        [
+          {
+            name = "kdeconnect-daemon-state";
+            file = ".local/state/kdeconnect.daemonstaterc";
+          }
+        ];
+
     # KDE Packages
     home.packages = with pkgs; [
       kdePackages.kate
