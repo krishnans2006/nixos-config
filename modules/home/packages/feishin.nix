@@ -41,9 +41,19 @@ in
       {
         name = "seedFeishinConfig";
         file = ".config/feishin/config.json";
-        force = true;
+        force = false;
         source = settingsFile;
       }
     ];
+
+    # Feishin atomically replaces config.json, so use systemd-persist
+    systemd.user.services =
+      import (root + "/utils/systemd-persist.nix") { inherit lib pkgs config; }
+        [
+          {
+            name = "feishin-config";
+            file = ".config/feishin/config.json";
+          }
+        ];
   };
 }
