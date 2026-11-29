@@ -4,6 +4,24 @@ with lib;
 
 let
   cfg = config.modules.feishin;
+
+  data = import (root + "/data/feishin-settings.nix");
+  settingsFile = (pkgs.formats.json { }).generate "feishin-config.json" data.settings;
+  server = data.servers.default;
+
+  feishin = pkgs.symlinkJoin {
+    name = "feishin-${pkgs.feishin.version}";
+    paths = [ pkgs.feishin ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram "$out/bin/feishin" \
+        --set SERVER_LOCK ${escapeShellArg (boolToString server.lock)} \
+        --set SERVER_NAME ${escapeShellArg server.name} \
+        --set SERVER_TYPE ${escapeShellArg server.type} \
+        --set SERVER_URL ${escapeShellArg server.url}
+    '';
+    inherit (pkgs.feishin) meta;
+  };
 in
 {
   options.modules.feishin = {
@@ -11,22 +29,22 @@ in
   };
 
   config = mkIf cfg.enable {
-    home.packages = [ pkgs.feishin ];
+    home.packages = [ feishin ];
 
     # Impermanence
     modules.impermanence.persistDirs = [
-      ".config/feishin/Local Storage"  # Servers, auth
+      ".config/feishin/Local Storage"  # Servers, auth, renderer settings
     ];
 
-    # electron-store atomically rewrites config.json
-    # which has all the actual app configuration
-    systemd.user.services =
-      import (root + "/utils/systemd-persist.nix") { inherit lib pkgs config; }
-        [
-          {
-            name = "feishin-config";
-            file = ".config/feishin/config.json";
-          }
-        ];
+    # electron-store atomically rewrites config.json, so it must be a mutable
+    # regular file rather than an xdg.configFile store symlink.
+    home.activation = import (root + "/utils/seed-file.nix") { inherit lib config; } [
+      {
+        name = "seedFeishinConfig";
+        file = ".config/feishin/config.json";
+        force = true;
+        source = settingsFile;
+      }
+    ];
   };
 }
