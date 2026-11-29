@@ -16,7 +16,7 @@
     window_window_bar_style = "linux";
   };
 
-  servers.default = {
+  server = {
     lock = true;
     name = "Navidrome";
     type = "navidrome";

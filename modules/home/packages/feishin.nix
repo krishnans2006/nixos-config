@@ -7,7 +7,6 @@ let
 
   data = import (root + "/data/feishin-settings.nix");
   settingsFile = (pkgs.formats.json { }).generate "feishin-config.json" data.settings;
-  server = data.servers.default;
 
   feishin = pkgs.symlinkJoin {
     name = "feishin-${pkgs.feishin.version}";
@@ -15,10 +14,10 @@ let
     nativeBuildInputs = [ pkgs.makeWrapper ];
     postBuild = ''
       wrapProgram "$out/bin/feishin" \
-        --set SERVER_LOCK ${escapeShellArg (boolToString server.lock)} \
-        --set SERVER_NAME ${escapeShellArg server.name} \
-        --set SERVER_TYPE ${escapeShellArg server.type} \
-        --set SERVER_URL ${escapeShellArg server.url}
+        --set SERVER_LOCK ${escapeShellArg (boolToString data.server.lock)} \
+        --set SERVER_NAME ${escapeShellArg data.server.name} \
+        --set SERVER_TYPE ${escapeShellArg data.server.type} \
+        --set SERVER_URL ${escapeShellArg data.server.url}
     '';
     inherit (pkgs.feishin) meta;
   };
