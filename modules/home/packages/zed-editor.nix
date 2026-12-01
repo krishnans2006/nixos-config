@@ -85,6 +85,7 @@ in
           antigravity-cli
           codex-acp
           codex
+          poppler-utils
 
           zed-discord-presence
           zed-wakatime-ls
