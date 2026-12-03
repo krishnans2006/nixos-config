@@ -18,7 +18,7 @@
 
   networking.hostName = "krishnan-vivo";  # Define your hostname.
 
-  time.timeZone = "America/New_York";
+  time.timeZone = "America/Chicago";
 
   modules.btrfs.enable = true;
   modules.impermanence.enable = true;
