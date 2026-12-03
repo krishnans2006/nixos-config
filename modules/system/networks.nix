@@ -80,6 +80,7 @@ in
             psk = true;
             ipv6 = true;
           };
+          wg3 = mkWireguardVPNProfileConfig "3" { autoconnect = false; };
 
           ovpn0 = mkOpenVPNProfileConfig "0" {
             dns = true;
