@@ -30,7 +30,7 @@
           '';
 
           # Typst root override
-          TYPST_ROOT = ".";
+          env.TYPST_ROOT = ".";
         };
       }
     );
