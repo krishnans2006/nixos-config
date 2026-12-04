@@ -316,11 +316,6 @@ in
             displayName = "-";
             layout = "us";
           }
-          {
-            displayName = "^";
-            layout = "us";
-            variant = "colemak_dh";
-          }
         ];
         options = [ "compose:menu" "caps:none" ];
       };
