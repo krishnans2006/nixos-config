@@ -25,6 +25,7 @@ in
 {
   options.modules.feishin = {
     enable = mkEnableOption "Install Feishin";
+    autostart = mkEnableOption "Enable autostart for Feishin";
   };
 
   config = mkIf cfg.enable {
@@ -55,5 +56,10 @@ in
             file = ".config/feishin/config.json";
           }
         ];
+
+    # Autostart
+    xdg.configFile."autostart/feishin.desktop" = mkIf cfg.autostart {
+      source = "${feishin}/share/applications/feishin.desktop";
+    };
   };
 }
