@@ -7,7 +7,6 @@ let
 
   # Network profile helpers
   inherit (import (root + "/utils/networks.nix") { inherit lib config; })
-    mkOpenNetworkProfileConfig
     mkPSKNetworkProfileConfig
     mkEAPNetworkProfileConfig
     mkWireguardVPNProfileConfig
