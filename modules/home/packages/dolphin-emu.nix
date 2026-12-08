@@ -21,11 +21,10 @@ in
     verify-system.apply {
       home.packages = [ pkgs.dolphin-emu ];
 
-      # Settings/controller profiles, saves/NAND/save states, and game library.
+      # Settings/controller profiles, saves/NAND/save states
       modules.impermanence.persistDirs = [
         ".config/dolphin-emu"
         ".local/share/dolphin-emu"
-        "Games"
       ];
     }
   );

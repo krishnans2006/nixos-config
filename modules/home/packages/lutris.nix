@@ -8,6 +8,7 @@ in
 {
   options.modules.lutris = {
     enable = mkEnableOption "Lutris";
+    #
   };
 
   config = mkIf cfg.enable {
@@ -17,7 +18,6 @@ in
     modules.impermanence.persistDirs = [
       ".config/lutris"
       ".local/share/lutris"
-      "Games"
       ".wine"
     ];
   };

@@ -44,12 +44,8 @@ in
     verify-system.apply {
       home.packages = [ eden-emu ];
 
-      # Settings/controller profiles, saves/NAND/keys/mods, and game library.
-      modules.impermanence.persistDirs = [
-        ".config/eden"
-        ".local/share/eden"
-        "Games"
-      ];
+      # Settings/controller profiles, saves/NAND/keys/mods
+      modules.impermanence.persistDirs = [ ".config/eden" ".local/share/eden" ];
     }
   );
 }

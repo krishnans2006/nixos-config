@@ -44,6 +44,7 @@ in
 
           "Documents"
           "Downloads"
+          "Games"
           "Music"
           "Pictures"
           "Videos"
