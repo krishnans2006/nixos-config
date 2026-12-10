@@ -31,6 +31,7 @@ with inputs;
   services.flatpak.packages = [ "org.raspberrypi.rpi-imager" ];
 
   home.packages = with pkgs; [
+    (callPackage (root + "/custom/devrage.nix") { })
     llama-cpp-rocm
     #
   ];
