@@ -22,6 +22,7 @@
     packages = forEachSystem (
       { pkgs }: rec {
         aethersdr = pkgs.callPackage ./custom/aethersdr.nix { };
+        devrage = pkgs.callPackage ./custom/devrage.nix { };
         fastx-client = pkgs.qt6Packages.callPackage ./custom/fastx-client.nix { };
         jellybox = pkgs.callPackage ./custom/jellybox.nix { };
         shurectl = pkgs.callPackage ./custom/shurectl.nix { };
