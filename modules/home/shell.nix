@@ -143,7 +143,7 @@ in
       };
 
       # Impermanence
-      modules.impermanence.persistDirs = [ ".local/share/zoxide" ];  # db.zo
+      modules.impermanence.persistDirs = [ ".local/share/zoxide" ];  # db.txt
     })
   ]);
 }
