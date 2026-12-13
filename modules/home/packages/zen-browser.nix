@@ -61,32 +61,22 @@ in
         ) jsonExtensions
       );
 
-      # Helper to construct workspace definitions with auto-generated IDs and positions
+      # Assign stable attribute names and positions to workspaces
       mkSpaces = spaces: listToAttrs (
         imap1 (
           idx: space:
-          let
-            s = "000000000000" + toString idx;
-            pad = substring (stringLength s - 12) 12 s;
-          in
           nameValuePair (toString idx) {
-            id = "11111111-0001-4000-8000-${pad}";
             inherit (space) name icon;
             position = idx * 1000;
           }
         ) spaces
       );
 
-      # Helper to construct essential pin definitions with auto-generated IDs and positions
+      # Assign stable attribute names and positions to Essentials
       mkEssentials = urls: listToAttrs (
         imap1 (
           idx: url:
-          let
-            s = "000000000000" + toString idx;
-            pad = substring (stringLength s - 12) 12 s;
-          in
           nameValuePair (toString idx) {
-            id = "22222222-0001-4000-8000-${pad}";
             inherit url;
             isEssential = true;
             position = idx;
