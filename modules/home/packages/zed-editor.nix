@@ -74,6 +74,7 @@ in
           matlab_ls
           tinymist
           clang-tools
+          asm-lsp
           rust-analyzer
           go
           gopls
@@ -101,6 +102,7 @@ in
       # them manually in userSettings.language_servers.
       extensions = [
         "ansible"
+        "assembly"
         "dockerfile"
         "docker-compose"
         "make"
