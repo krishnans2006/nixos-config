@@ -105,6 +105,7 @@ in
         "assembly"
         "dockerfile"
         "docker-compose"
+        "env"
         "make"
         "sql"
         "svelte"
