@@ -21,6 +21,8 @@
 
   modules.primary-user.enablePresetPassword = lib.mkForce false;  # (needs system.yaml secrets)
 
+  modules.docker.enable = true;
+
   modules.nix-cache.enable = true;
   modules.nix-cache-update.enable = true;
 
