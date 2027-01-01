@@ -43,6 +43,11 @@
     IdentityFile = "~/.ssh/id_ed25519";
     User = "ubuntu";
   };
+  "krishnan-mew" = {
+    HostName = "23.152.236.215";
+    IdentityFile = "~/.ssh/id_ed25519";
+    User = "krishnan";
+  };
   "piserver.local" = {
     HostName = "piserver.local";
     User = "krishnan";
